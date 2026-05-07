@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cashopae – Get Paid to Refer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --border: #2a2a2a;
+      --accent: #c8f23e;
+      --accent2: #ffe066;
+      --text: #f0ede6;
+      --muted: #888;
+      --radius: 16px;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 5vw;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.5rem; font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--black) !important;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-weight: 700 !important;
+      font-size: 0.875rem !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85 !important; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 5vw 80px;
+      display: flex; align-items: center; gap: 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(120px); pointer-events: none; z-index: 0;
+    }
+    .blob1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,242,62,0.12) 0%, transparent 70%);
+      top: -100px; left: -150px;
+    }
+    .blob2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,224,102,0.08) 0%, transparent 70%);
+      bottom: -100px; right: 10%;
+    }
+    .hero-content { flex: 1; max-width: 560px; position: relative; z-index: 1; }
+    .badge {
+      display: inline-block;
+      background: rgba(200,242,62,0.12);
+      border: 1px solid rgba(200,242,62,0.3);
+      color: var(--accent);
+      font-size: 0.8rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -2px;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .accent { color: var(--accent); }
+    .hero-sub {
+      color: var(--muted); font-size: 1.1rem; margin: 20px 0 32px;
+      max-width: 440px;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent); color: var(--black);
+      font-family: var(--font-head); font-weight: 700;
+      font-size: 1rem; padding: 14px 32px;
+      border-radius: 100px; border: none; cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 32px rgba(200,242,62,0.25);
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(200,242,62,0.4);
+    }
+    .btn-primary.full-width { display: block; width: 100%; text-align: center; font-size: 1rem; }
+    .hero-stats {
+      display: flex; align-items: center; gap: 24px;
+      margin-top: 48px;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: var(--font-head); font-size: 1.8rem;
+      font-weight: 800; color: var(--text);
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .stat-divider { width: 1px; height: 40px; background: var(--border); }
+
+    /* ===== HERO PHONE ===== */
+    .hero-card-wrap {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      position: relative; min-height: 480px; z-index: 1;
+    }
+    .hero-phone {
+      width: 260px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 28px 22px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--border);
+      animation: floatPhone 4s ease-in-out infinite;
+    }
+    @keyframes floatPhone {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    .phone-header { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 16px; }
+    .phone-balance {
+      font-family: var(--font-head); font-size: 2.8rem; font-weight: 800;
+      color: var(--text); line-height: 1;
+    }
+    .phone-balance span { font-size: 1.8rem; color: var(--accent); }
+    .phone-tag { font-size: 0.75rem; color: var(--muted); margin: 6px 0 18px; }
+    .phone-bar { background: var(--surface2); border-radius: 100px; height: 6px; overflow: hidden; margin-bottom: 14px; }
+    .phone-bar-fill {
+      height: 100%; width: 72%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 100px;
+      animation: barGrow 1.5s ease 0.8s both;
+      transform-origin: left;
+    }
+    @keyframes barGrow { from { width: 0%; } to { width: 72%; } }
+    .phone-refs { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    .phone-ref-list { display: flex; flex-direction: column; gap: 8px; }
+    .ref-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface2); border-radius: 8px;
+      padding: 8px 10px; font-size: 0.8rem; color: var(--muted);
+    }
+    .ref-val { color: var(--accent); font-weight: 700; }
+
+    /* FLOATING CARDS */
+    .floating-card {
+      position: absolute;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.8rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .card1 { bottom: 20px; left: 0; animation: slideInL 0.8s ease 1s both; }
+    .card2 { top: 20px; right: 0; animation: slideInR 0.8s ease 1.2s both; }
+    @keyframes slideInL { from { opacity:0; transform: translateX(-20px); } to { opacity:1; transform:none; } }
+    @keyframes slideInR { from { opacity:0; transform: translateX(20px); } to { opacity:1; transform:none; } }
+    .card-avatar { font-size: 1.2rem; }
+    .card-name { font-weight: 600; font-size: 0.85rem; }
+    .card-sub { font-size: 0.72rem; color: var(--muted); }
+
+    /* ===== HOW IT WORKS ===== */
+    .how {
+      padding: 100px 5vw;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--accent);
+      font-weight: 700; margin-bottom: 12px;
+    }
+    h2 {
+      font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -1.5px; margin-bottom: 16px;
+    }
+    .steps {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin-top: 60px; flex-wrap: wrap;
+    }
+    .step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px 28px;
+      max-width: 260px; text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .step:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .step-icon { font-size: 2rem; margin-bottom: 12px; }
+    .step-num {
+      position: absolute; top: 16px; right: 16px;
+      font-family: var(--font-head); font-size: 0.7rem; font-weight: 800;
+      color: var(--muted); letter-spacing: 1px;
+    }
+    .step h3 { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
+    .step-arrow { font-size: 1.5rem; color: var(--border); flex-shrink: 0; }
+
+    /* ===== LEADERBOARD ===== */
+    .leaderboard {
+      padding: 100px 5vw;
+      display: flex; gap: 60px; align-items: flex-start;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .lb-left { flex: 1; min-width: 260px; }
+    .lb-left p { color: var(--muted); margin: 12px 0 28px; font-size: 0.95rem; }
+    .btn-secondary {
+      display: inline-block;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      padding: 12px 26px; border-radius: 100px;
+      font-weight: 700; font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      font-family: var(--font-head);
+    }
+    .btn-secondary:hover { background: var(--accent); color: var(--black); }
+    .lb-right { flex: 2; min-width: 300px; }
+    .lb-table { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .lb-header {
+      display: grid; grid-template-columns: 40px 1fr 90px 90px;
+      padding: 12px 20px;
+      background: var(--surface2);
+      font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .lb-row {
+      display: grid; grid-template-columns: 40px 1fr 90px 90px;
+      padding: 14px 20px; align-items: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+      transition: background 0.15s;
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-row:hover { background: var(--surface2); }
+    .lb-gold { background: rgba(255,215,0,0.05); }
+    .lb-silver { background: rgba(192,192,192,0.04); }
+    .lb-bronze { background: rgba(205,127,50,0.04); }
+    .lb-rank { font-size: 1.1rem; }
+    .lb-user { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+    .lb-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--surface2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 800; color: var(--accent);
+    }
+    .lb-earn { font-weight: 700; color: var(--accent); font-family: var(--font-head); }
+
+    /* ===== SIGNUP ===== */
+    .signup {
+      padding: 100px 5vw;
+      display: flex; justify-content: center; align-items: center;
+      border-top: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      flex-direction: column;
+    }
+    .signup-glow {
+      position: absolute; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,242,62,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .signup-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px 44px;
+      width: 100%; max-width: 480px; position: relative; z-index: 1;
+    }
+    .signup-box h2 { margin-bottom: 8px; }
+    .signup-box p { color: var(--muted); margin-bottom: 32px; font-size: 0.9rem; }
+    .form-group { margin-bottom: 14px; }
+    .form-group input {
+      width: 100%;
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--text); font-family: var(--font-body);
+      font-size: 0.95rem; padding: 14px 16px;
+      border-radius: 10px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+    .form-group input::placeholder { color: var(--muted); }
+    .ref-group { position: relative; }
+    .ref-bonus {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: rgba(200,242,62,0.15); color: var(--accent);
+      font-size: 0.7rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 100px;
+    }
+    .login-link { text-align: center; margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
+    .login-link a { color: var(--accent); text-decoration: none; }
+
+    /* SUCCESS STATE */
+    .signup-success {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px 44px;
+      width: 100%; max-width: 480px; position: relative; z-index: 1;
+      text-align: center;
+    }
+    .success-icon { font-size: 3rem; margin-bottom: 16px; }
+    .signup-success h2 { margin-bottom: 8px; }
+    .signup-success p { color: var(--muted); margin-bottom: 28px; font-size: 0.9rem; }
+    .reflink-box {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 28px;
+    }
+    .reflink-box span { flex: 1; font-family: monospace; font-size: 0.9rem; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .copy-btn {
+      background: var(--accent); color: var(--black);
+      border: none; border-radius: 6px;
+      padding: 6px 14px; font-weight: 700;
+      cursor: pointer; font-family: var(--font-head);
+      font-size: 0.8rem; flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .success-stats { display: flex; justify-content: space-around; }
+    .ss { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .ss span { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+    .ss small { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 40px 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo { font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; }
+    .footer-logo span { color: var(--accent); }
+    .footer p { color: var(--muted); font-size: 0.8rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--muted); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.45s ease; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; text-align: center; padding-top: 100px; }
+      .hero-sub { margin: 20px auto 32px; }
+      .hero-stats { justify-content: center; }
+      .leaderboard { flex-direction: column; }
+      .steps { flex-direction: column; align-items: center; }
+      .step-arrow { transform: rotate(90deg); }
+    }
+    @media (max-width: 600px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .signup-box, .signup-success { padding: 32px 22px; }
+      .lb-header, .lb-row { grid-template-columns: 32px 1fr 60px 70px; font-size: 0.8rem; }
+      .footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">cash<span>opae</span></div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#signup" class="nav-cta">Join Free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-content">
+    <div class="badge">💸 Earn real money, zero investment</div>
+    <h1>Refer friends.<br/><span class="accent">Get cashback.</span><br/>Every time.</h1>
+    <p class="hero-sub">Cashopae rewards you every time someone joins using your link. No caps. No expiry. Pure cash.</p>
+    <a href="#signup" class="btn-primary">Start Earning Now →</a>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="18240">0</span><span class="stat-label">Members</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="94200" data-prefix="$">0</span><span class="stat-label">Paid Out</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="5" data-suffix="/refer">0</span><span class="stat-label">Cashback</span></div>
+    </div>
+  </div>
+  <div class="hero-card-wrap">
+    <div class="floating-card card1">
+      <div class="card-avatar">🟢</div>
+      <div>
+        <div class="card-name">Ana Costa</div>
+        <div class="card-sub">just earned $15</div>
+      </div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-screen">
+        <div class="phone-header">My Wallet</div>
+        <div class="phone-balance">$127.<span>50</span></div>
+        <div class="phone-tag">Total Earned</div>
+        <div class="phone-bar">
+          <div class="phone-bar-fill"></div>
+        </div>
+        <div class="phone-refs">3 referrals this week 🎉</div>
+        <div class="phone-ref-list">
+          <div class="ref-item"><span>👤 @lucas_m</span><span class="ref-val">+$5</span></div>
+          <div class="ref-item"><span>👤 @clara.f</span><span class="ref-val">+$5</span></div>
+          <div class="ref-item"><span>👤 @devbr</span><span class="ref-val">+$5</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="floating-card card2">
+      <div class="card-avatar">🏆</div>
+      <div>
+        <div class="card-name">Top Referrer!</div>
+        <div class="card-sub">You're #2 today</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label">Simple as 1-2-3</div>
+  <h2>How Cashopae Works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🖊️</div>
+      <div class="step-num">01</div>
+      <h3>Create Your Account</h3>
+      <p>Sign up for free in 30 seconds. No credit card needed, no hidden fees ever.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-icon">🔗</div>
+      <div class="step-num">02</div>
+      <h3>Share Your Link</h3>
+      <p>Get your unique referral link. Share it anywhere — WhatsApp, Instagram, TikTok, email.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-icon">💰</div>
+      <div class="step-num">03</div>
+      <h3>Earn Cashback</h3>
+      <p>When someone signs up with your link, you get <strong>$5 cash</strong> instantly. No limits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="leaderboard" id="leaderboard">
+  <div class="lb-left">
+    <div class="section-label">Real Earners</div>
+    <h2>Top Referrers<br/>This Week</h2>
+    <p>These members are crushing it. Join and see your name here.</p>
+    <a href="#signup" class="btn-secondary">Join & Compete →</a>
+  </div>
+  <div class="lb-right">
+    <div class="lb-table">
+      <div class="lb-header">
+        <span>#</span><span>User</span><span>Referrals</span><span>Earned</span>
+      </div>
+      <div class="lb-row lb-gold">
+        <span class="lb-rank">🥇</span>
+        <span class="lb-user"><div class="lb-avatar">MR</div> marcos_r</span>
+        <span>47</span>
+        <span class="lb-earn">$235</span>
+      </div>
+      <div class="lb-row lb-silver">
+        <span class="lb-rank">🥈</span>
+        <span class="lb-user"><div class="lb-avatar">JS</div> julia.s</span>
+        <span>39</span>
+        <span class="lb-earn">$195</span>
+      </div>
+      <div class="lb-row lb-bronze">
+        <span class="lb-rank">🥉</span>
+        <span class="lb-user"><div class="lb-avatar">PT</div> pedro_t</span>
+        <span>31</span>
+        <span class="lb-earn">$155</span>
+      </div>
+      <div class="lb-row">
+        <span class="lb-rank">4</span>
+        <span class="lb-user"><div class="lb-avatar">AO</div> ana.oli</span>
+        <span>28</span>
+        <span class="lb-earn">$140</span>
+      </div>
+      <div class="lb-row">
+        <span class="lb-rank">5</span>
+        <span class="lb-user"><div class="lb-avatar">LM</div> lucas_m</span>
+        <span>22</span>
+        <span class="lb-earn">$110</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGN UP -->
+<section class="signup" id="signup">
+  <div class="signup-glow"></div>
+  <div class="signup-box">
+    <div class="section-label">Start Free</div>
+    <h2>Create Your Account</h2>
+    <p>Join thousands earning cashback every day.</p>
+    <div class="form-group">
+      <input type="text" id="name" placeholder="Full Name" />
+    </div>
+    <div class="form-group">
+      <input type="email" id="email" placeholder="Email Address" />
+    </div>
+    <div class="form-group">
+      <input type="password" id="pwd" placeholder="Password" />
+    </div>
+    <div class="form-group ref-group">
+      <input type="text" id="refcode" placeholder="Referral code (optional)" />
+      <span class="ref-bonus">+$5 bonus!</span>
+    </div>
+    <button class="btn-primary full-width" onclick="handleSignup()">Create Account & Start Earning</button>
+    <div class="login-link">Already have an account? <a href="#" onclick="showLogin()">Log in</a></div>
+  </div>
+  <!-- SUCCESS STATE -->
+  <div class="signup-success" id="successPanel" style="display:none;">
+    <div class="success-icon">🎉</div>
+    <h2>Welcome to Cashopae!</h2>
+    <p id="welcomeMsg">Your account is ready. Share your link and start earning.</p>
+    <div class="reflink-box">
+      <span id="userLink">cashopae.com/ref/yourcode</span>
+      <button class="copy-btn" onclick="copyLink()">Copy</button>
+    </div>
+    <div class="success-stats">
+      <div class="ss"><span>$0</span><small>Earned</small></div>
+      <div class="ss"><span>0</span><small>Referrals</small></div>
+      <div class="ss"><span>$5</span><small>Per Refer</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">cash<span>opae</span></div>
+  <p>© 2025 Cashopae. Refer. Earn. Repeat.</p>
+  <div class="footer-links">
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="#">Support</a>
+  </div>
+</footer>
+
+<script>
+  // ===== CASHOPAE APP LOGIC =====
+
+  // --- Simulated DB (in-memory) ---
+  const db = {
+    users: [],
+    generateCode: (name) => {
+      const clean = name.replace(/\s+/g, '').toLowerCase().slice(0, 6);
+      return clean + Math.floor(100 + Math.random() * 900);
+    }
+  };
+
+  // --- Counter Animation ---
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 2000;
+    const start = performance.now();
+
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(ease * target);
+      el.textContent = prefix + current.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Trigger counters on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.stat-num').forEach(animateCounter);
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const heroStats = document.querySelector('.hero-stats');
+  if (heroStats) observer.observe(heroStats);
+
+  // --- Signup Logic ---
+  function handleSignup() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pwd = document.getElementById('pwd').value.trim();
+    const refcode = document.getElementById('refcode').value.trim();
+
+    if (!name || !email || !pwd) {
+      shake(document.querySelector('.signup-box'));
+      showToast('⚠️ Please fill all required fields.');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      showToast('⚠️ Enter a valid email address.');
+      return;
+    }
+    if (pwd.length < 6) {
+      showToast('⚠️ Password must be at least 6 characters.');
+      return;
+    }
+    if (db.users.find(u => u.email === email)) {
+      showToast('⚠️ Email already registered.');
+      return;
+    }
+
+    const code = db.generateCode(name);
+    const newUser = { name, email, code, referrals: 0, earned: 0 };
+
+    if (refcode) {
+      const referrer = db.users.find(u => u.code === refcode);
+      if (referrer) {
+        referrer.referrals++;
+        referrer.earned += 5;
+        showToast(`✅ Referral bonus credited to ${referrer.name.split(' ')[0]}!`);
+      }
+    }
+
+    db.users.push(newUser);
+    showSuccessPanel(newUser);
+  }
+
+  function showSuccessPanel(user) {
+    const box = document.querySelector('.signup-box');
+    const panel = document.getElementById('successPanel');
+
+    box.style.transition = 'opacity 0.3s, transform 0.3s';
+    box.style.opacity = '0';
+    box.style.transform = 'scale(0.95)';
+
+    setTimeout(() => {
+      box.style.display = 'none';
+      panel.style.display = 'block';
+      panel.style.opacity = '0';
+      panel.style.transform = 'scale(0.95)';
+      panel.style.transition = 'opacity 0.4s, transform 0.4s';
+      requestAnimationFrame(() => {
+        panel.style.opacity = '1';
+        panel.style.transform = 'none';
+      });
+
+      document.getElementById('welcomeMsg').textContent =
+        `Welcome, ${user.name.split(' ')[0]}! Share your link and start earning $5 per referral.`;
+      document.getElementById('userLink').textContent =
+        `cashopae.com/ref/${user.code}`;
+    }, 350);
+
+    showToast('🎉 Account created! Welcome to Cashopae!');
+  }
+
+  function copyLink() {
+    const link = document.getElementById('userLink').textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(link).then(() => showToast('✅ Link copied to clipboard!'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = link;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('✅ Link copied!');
+    }
+  }
+
+  function showLogin() {
+    showToast('🔒 Login feature coming soon!');
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function shake(el) {
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+    el.addEventListener('animationend', () => el.classList.remove('shake'), { once: true });
+  }
+
+  let toastTimeout;
+  function showToast(msg) {
+    let toast = document.getElementById('toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast';
+      toast.style.cssText = `
+        position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+        background:#1a1a1a; border:1px solid #2a2a2a;
+        color:#f0ede6; padding:12px 22px; border-radius:100px;
+        font-size:0.875rem; font-family:'DM Sans',sans-serif;
+        z-index:9999; box-shadow:0 8px 32px rgba(0,0,0,0.5);
+        transition: opacity 0.3s, transform 0.3s;
+        white-space:nowrap;
+      `;
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(-50%) translateY(8px)';
+    }, 3000);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const signupBox = document.querySelector('.signup-box');
+      if (signupBox && signupBox.style.display !== 'none') handleSignup();
+    }
+  });
+</script>
+</body>
+</html>
